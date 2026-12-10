@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Portau Solver · Warframe Assistant</title>
+  <meta name="description" content="Enter a Warframe Portau position and compare plays, Joker captures, and trades.">
+  <link rel="canonical" href="https://evelinasikorska.github.io/portau/">
+  <script src="../theme.js"></script>
+  <script src="../site-copy.js" defer></script>
+  <script src="../site.js" defer></script>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../i18n.js" defer></script>
+  <script src="en.js" defer></script>
+  <script src="ru.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation" data-site-label="siteNav">
+    <a class="site-wordmark" href="../index.html">
+      <span>Melievette</span>
+      <span class="site-wordmark-name">Evelina Sikorska</span>
+    </a>
+    <div class="site-nav-links">
+      <a href="../warframe/index.html" aria-current="location">Warframe</a>
+      <a href="../mods/index.html" data-site-text="mods">Mods</a>
+      <a href="../blog/index.html" data-site-text="blog">Blog</a>
+    </div>
+  </nav>
+  <nav class="site-breadcrumbs" aria-label="Breadcrumb" data-site-label="trail">
+    <ol>
+      <li><a href="../index.html" data-site-text="home">Home</a></li>
+      <li><a href="../warframe/index.html">Warframe</a></li>
+      <li aria-current="page">Portau Solver</li>
+    </ol>
+  </nav>
+  <main class="site-main">
+    <header class="site-header">
+      <div>
+        <h1>Portau Solver</h1>
+        <p class="sub" data-i18n="intro">Enter a Portau position from Warframe to compare your moves.</p>
+      </div>
+      <div class="portau-controls">
+        <button type="button" id="example" data-i18n="example">Example</button>
+        <button type="button" id="clear" data-i18n="clear">New position</button>
+      </div>
+    </header>
+    <section class="panel portau-table" aria-label="Portau position" data-i18n-label="position">
+      <section class="portau-hand" aria-labelledby="opp-title">
+        <h2 id="opp-title" data-i18n="opponent">Opponent’s hand</h2>
+        <div class="hand" id="opp"></div>
+        <div class="portau-controls">
+          <label class="portau-field"><span data-i18n="score">Score</span> <input id="oppScore" type="number" min="0" value="2"></label>
+          <button type="button" id="unknown" data-i18n="hide">Hide hand</button>
+        </div>
+      </section>
+      <section class="portau-board" aria-labelledby="board-title">
+        <div class="head-row">
+          <h2 id="board-title" data-i18n="board">Board</h2>
+          <p class="note" data-i18n="boardHelp">Click a slot to mark it as occupied, a Joker, or empty.</p>
+        </div>
+        <div id="board" class="board"></div>
+        <p class="note" data-i18n="boardScoring">Empty slots show the points for playing there. A matching card captures a Joker without scoring.</p>
+      </section>
+      <section class="portau-hand" aria-labelledby="mine-title">
+        <h2 id="mine-title" data-i18n="yourHand">Your hand</h2>
+        <div class="hand" id="mine"></div>
+        <div class="portau-controls">
+          <label class="portau-field"><span data-i18n="score">Score</span> <input id="myScore" type="number" min="0" value="0"></label>
+          <label class="portau-field"><span data-i18n="trades">Trades left</span> <input id="trades" type="number" min="0" max="4" value="4"></label>
+        </div>
+      </section>
+    </section>
+    <section class="panel portau-result" aria-labelledby="calc-title">
+      <div class="head-row">
+        <h2 id="calc-title" data-i18n="analysis">Analysis</h2>
+        <div class="portau-controls">
+          <label class="portau-field"><span data-i18n="simulations">Simulations</span>
+            <select id="samples">
+              <option value="150" data-i18n="fast">150 · Fast</option>
+              <option value="600" selected data-i18n="standard">600 · Standard</option>
+              <option value="2000" data-i18n="precise">2000 · Higher precision</option>
+            </select>
+          </label>
+          <label class="portau-field"><span data-i18n="objective">Goal</span>
+            <select id="objective">
+              <option value="win" data-i18n="winChance">Win chance</option>
+              <option value="diff" data-i18n="pointDiff">Point difference</option>
+            </select>
+          </label>
+          <button type="button" class="primary" id="solve" data-i18n="solve">Analyze</button>
+        </div>
+      </div>
+      <div id="result" aria-live="polite"><p class="note">Select Analyze to compare moves for this position.</p></div>
+    </section>
+    <section class="panel portau-settings">
+      <details>
+        <summary data-i18n="settings">Model settings and limits</summary>
+        <div class="portau-controls">
+          <label class="portau-field"><span data-i18n="afterPlay">After playing a card</span>
+            <select id="refill">
+              <option value="yes" data-i18n="refill">Draw back up to 4 cards</option>
+              <option value="no" data-i18n="noRefill">Do not draw automatically</option>
+            </select>
+          </label>
+          <label class="portau-field"><span data-i18n="jokerChance">Chance to draw a Joker, %</span>
+            <input id="jokerPct" type="number" min="0" max="100" step="0.1" value="7.14">
+          </label>
+        </div>
+        <p class="note" data-i18n="modelHelp">The model draws unknown cards independently and treats all regular ranks as equally likely. It picks future moves by considering immediate points, possible replies, Joker value, and cards left in hand. It evaluates one paid trade followed by a move. When there is no legal move, it models trading the whole hand and ending the turn. Capturing a Joker ends the turn. Simulations that exceed 100 turns are excluded. “?” means an unknown card and “—” means an empty hand slot. Change the settings to reflect the draw rules you observe. The percentages are estimates.</p>
+        <p class="note"><span data-i18n="tradeLimit">The Tau patch notes and the Portau rules give different trade limits (per turn or per match). Enter the number of trades available in your game.</span> <a href="https://www.warframe.com/en/portau-rules" target="_blank" rel="noopener" data-i18n="rules">Portau rules</a> · <a href="https://www.warframe.com/en/patch-notes/pc/45-0-0" target="_blank" rel="noopener">Tau 45.0</a>.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

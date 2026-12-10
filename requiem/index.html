@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><title>Warframe Requiem Decoder: Kuva Lich Mod Order Solver</title><meta name="description" content="Find the Requiem mod order for Kuva Liches and Sisters of Parvos in Warframe. Track Murmurs and attempts, include Oull, and get your next Parazon sequence."><meta name="theme-color" content="#f7f5f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)"><link rel="icon" type="image/png" href="../img/favicon.png?v=1546f4886034">
+<meta name="google-site-verification" content="SNSsCKUtttjkBV_RqKHtyrbmsbj_Naxt2b37KzkU0y8">
+<link rel="canonical" href="https://evelinasikorska.github.io/requiem/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Warframe Requiem Decoder: Kuva Lich Mod Order Solver">
+<meta property="og:description" content="Find the Requiem mod order for Kuva Liches and Sisters of Parvos in Warframe. Track Murmurs and attempts, include Oull, and get your next Parazon sequence.">
+<meta property="og:url" content="https://evelinasikorska.github.io/requiem/">
+<meta property="og:image" content="https://evelinasikorska.github.io/img/social-preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Requiem Decoder with the Fass, Jahu and Khra symbols.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Warframe Requiem Decoder: Kuva Lich Mod Order Solver">
+<meta name="twitter:description" content="Find the Requiem mod order for Kuva Liches and Sisters of Parvos in Warframe. Track Murmurs and attempts, include Oull, and get your next Parazon sequence.">
+<meta name="twitter:image" content="https://evelinasikorska.github.io/img/social-preview.png">
+<script src="../theme.js"></script>
+  <script src="../site-copy.js" defer></script>
+  <script src="../site.js" defer></script>
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../style.css?v=6a080d631fed">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "@id": "https://evelinasikorska.github.io/requiem/#app",
+  "name": "Requiem Decoder",
+  "alternateName": "Warframe Requiem Decoder",
+  "url": "https://evelinasikorska.github.io/requiem/",
+  "description": "Find the Requiem mod order for Kuva Liches and Sisters of Parvos in Warframe. Track Murmurs and attempts, include Oull, and get your next Parazon sequence.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "inLanguage": [
+    "ru",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "image": "https://evelinasikorska.github.io/img/social-preview.png",
+  "featureList": [
+    "Requiem mod order recommendations for Kuva Liches and Sisters of Parvos",
+    "Murmur and attempt tracking",
+    "Optional Oull wildcard",
+    "Local progress saving and JSON export"
+  ]
+}
+</script>
+</head>
+<body>
+  <nav class="site-nav" aria-label="Site navigation" data-site-label="siteNav">
+    <a class="site-wordmark" href="../index.html">
+      <span>Melievette</span>
+      <span class="site-wordmark-name">Evelina Sikorska</span>
+    </a>
+    <div class="site-nav-links">
+      <a href="../warframe/index.html" aria-current="location">Warframe</a>
+      <a href="../mods/index.html" data-site-text="mods">Mods</a>
+      <a href="../blog/index.html" data-site-text="blog">Blog</a>
+    </div>
+  </nav>
+  <nav class="site-breadcrumbs" aria-label="Breadcrumb" data-site-label="trail">
+    <ol>
+      <li><a href="../index.html" data-site-text="home">Home</a></li>
+      <li><a href="../warframe/index.html">Warframe</a></li>
+      <li aria-current="page">Requiem Decoder</li>
+    </ol>
+  </nav>
+<main>
+<header>
+<div class="header-controls"><div class="actions hunt-actions"><button type="button" id="export">Download progress</button><button type="button" id="import">Load progress</button><button type="button" id="reset" class="danger">New hunt</button></div><input hidden type="file" id="import-file" accept="application/json,.json"><p class="msg" id="save-msg" role="status"></p></div>
+<h1>Requiem Decoder</h1><p class="sub">Track revealed Requiems and your attempts. Get a recommendation for your next Parazon sequence.</p></header>
+<section class="panel facts-panel" aria-labelledby="facts-title"><div class="head-row"><h2 id="facts-title" class="eyebrow">Known Requiems</h2><span id="known-count" class="count"></span></div><p class="note">Select the words revealed by Murmurs. Their order is still unknown. Click again to deselect.</p><div class="facts" id="facts"></div><p class="msg" id="fmsg" role="alert"></p><details><summary>Available mods &amp; Oull</summary><p class="note">Uncheck mods you do not own or that have no charges left. This limits recommendations without removing words from the secret.</p><div class="checks" id="inventory"></div><label class="checks"><input type="checkbox" id="use-oull"> Include Oull (wildcard) in recommendations</label><p class="note">Oull succeeds in any tested slot without revealing its hidden word. If an ordinary sequence scores equally well, it is preferred.</p></details></section>
+<section class="panel attempt-panel" aria-labelledby="turn-title"><div class="head-row"><h2 class="eyebrow" id="turn-title">Attempt <span id="turn-no">1</span></h2><span class="count">Possible secrets: <b id="count">336</b></span></div><p class="status" id="recommendation" role="status"></p><p class="note" id="metrics"></p><div id="exact" class="answer"></div><div id="entry"><details><summary>How to record a result</summary><p class="note">Select the mods from your actual attempt and enter results from left to right. Slots after a failure are untested. You can also record an unfinished encounter.</p></details><div class="slots" id="slots"></div><p class="msg" id="msg" role="alert"></p><div class="actions"><button type="button" id="apply" class="primary">Record attempt</button><button type="button" id="suggest">Use recommendation</button><button type="button" id="undo">Undo last attempt</button></div></div><div id="finished" hidden><p class="note">Successful sequence recorded. Your adversary should retreat to the Proxima region for the final confrontation.</p><button type="button" id="undo-finished">Undo last attempt</button></div></section>
+<section class="panel positions-panel" aria-labelledby="position-title"><h2 id="position-title" class="eyebrow">Possible words by slot</h2><div class="prob" id="positions"></div><details><summary id="candidates-title">Remaining combinations</summary><div class="scroll"><table><thead><tr><th>#</th><th>Slot 1</th><th>Slot 2</th><th>Slot 3</th></tr></thead><tbody id="candidates"></tbody></table></div></details></section>
+<section class="panel history-panel" aria-labelledby="hist-title"><h2 id="hist-title" class="eyebrow">Attempt history</h2><ol class="history" id="history"></ol><p class="empty" id="hist-empty">No attempts yet.</p><p class="legend"><span>✓ - correct in this slot</span><span>✕ - wrong in this slot</span><span>? - untested</span></p><p class="note">A red crossed-out symbol in the game means a failed position check. It does not prove the word is absent from the secret.</p></section>
+<section class="panel tools-panel"><details><summary>How to use the decoder</summary><p>1. Select the Requiem mods you've uncovered. You start with 336 possible combinations. Once you know all three mods, only six possible orders remain.</p><p>2. You can equip the suggested mods in your Parazon. After trying them, enter ✓ for each correct slot and ✕ for the first wrong one. Keep ? for any slots the game didn't check.</p><p>3. Update your selection as you uncover more mods. A wrong result only rules out that mod in that position. Oull can fill in for a mod, but it doesn't reveal which one belongs there. The actual sequence still contains three regular Requiem mods.</p><p>The tool compares all the combinations you can equip. It looks for one that leaves you with as few possibilities as possible if the attempt fails, even in the worst case. If several options do equally well at that, it prefers a higher chance of success, then fewer combinations left on average after a failure. If all three slots work, the search is over, even if you used Oull. These suggestions focus on your next attempt; they don't guarantee the fewest encounters. The percentages assume each remaining combination has the same chance of being correct.</p><p>If you haven't uncovered many Requiem mods yet, collecting more Murmurs is usually more useful than guessing. A failed attempt raises your Lich or Sister's rank, up to rank 5. Requiem mods lose a charge only when the full combination works. This tool doesn't support Technocyte Coda.</p></details><p class="note" id="storage" role="status"></p></section>
+<section class="panel about" aria-labelledby="about-title"><h2 id="about-title" class="eyebrow">About this site</h2>
+<p>Trying to figure out the mods for another lich was giving me a headache. I just wanted my Kuva weapon without having to think about mod order, Oull and all that, so I made this lol. I put it online in case it helps someone else too.</p>
+<p>As I was finishing this site, I came across <a href="https://wf-tracker.com/lichnator" target="_blank" rel="noopener noreferrer">Lichnator on WF Tracker</a>, which already has a similar helper. Personally, I find its interface awkward, so I kept working on my own. But if you prefer that one, use it!</p>
+<p class="gift"><span>If you happen to like this site, you can thank its owner by sending an in-game gift to</span> <button type="button" id="copy-account" class="account">Evelina#930</button>.<span id="copy-status" role="status" aria-live="polite" aria-atomic="true"></span></p>
+<p class="note">Your hunt data stays in your browser. No account or analytics.</p>
+<p class="credits"><span>Unofficial fan project. Warframe and the Requiem symbols belong to Digital Extremes.</span> <a href="https://wiki.warframe.com/w/Requiem_Mods" target="_blank" rel="noopener noreferrer">Symbols sourced from the Warframe Wiki.</a> <a href="https://www.warframe.com/en/contentpolicy" target="_blank" rel="noopener noreferrer">Warframe Content Policy</a>.</p></section></main><script src="../i18n.js?v=ea1ae9981e60" defer></script>
+<script src="../locales/ru.js?v=d51929979687" defer></script>
+<script src="../locales/en.js?v=9be83f675cc7" defer></script>
+<script src="../app.js?v=4db02e0c7f78" defer></script></body></html>
